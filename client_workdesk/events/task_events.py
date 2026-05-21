@@ -7,6 +7,7 @@ from frappe.utils import today
 from frappe.utils.data import escape_html
 
 from client_workdesk.utils.task_follow_up import sync_linked_follow_up_from_task
+from client_workdesk.utils.task_follow_up_record import validate_parent_not_done_with_blocking_children
 from client_workdesk.utils.workdesk_notify import cwd_notify_users, parse_assign_json
 
 
@@ -35,6 +36,9 @@ def task_validate(doc, method=None):
 
 	if doc.get("follow_up_required") and not doc.get("follow_up_date"):
 		frappe.throw(_("Follow-up Date is mandatory when Follow-up Required is checked."))
+
+	_validate_follow_up_log_rows(doc)
+	validate_parent_not_done_with_blocking_children(doc)
 
 	if doc.get("billing_status") == "Ready to Invoice":
 		if not doc.project or not doc.customer:
@@ -98,3 +102,13 @@ def _was_overdue(prev) -> bool:
 	if not prev:
 		return False
 	return _is_overdue(prev)
+
+
+def _validate_follow_up_log_rows(doc) -> None:
+	for row in doc.get("task_follow_up_log") or []:
+		if row.next_follow_up_required and not row.next_follow_up_date:
+			frappe.throw(
+				_("Row {0}: Next Follow-up Date is required when Next Follow-up Required is checked.").format(
+					row.idx
+				)
+			)

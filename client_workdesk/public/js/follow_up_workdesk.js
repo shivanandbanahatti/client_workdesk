@@ -2,6 +2,15 @@
 // License: MIT
 
 frappe.ui.form.on("Follow-up", {
+	refresh(frm) {
+		if (frm.is_new() || !frm.doc.task) {
+			return;
+		}
+		frm.add_custom_button(__("Record on Task"), () => {
+			frappe.set_route("Form", "Task", frm.doc.task);
+		});
+	},
+
 	onload(frm) {
 		if (!frm.is_new() || !frappe.route_options) {
 			return;

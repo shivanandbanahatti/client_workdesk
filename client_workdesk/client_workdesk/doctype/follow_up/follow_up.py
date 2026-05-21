@@ -5,7 +5,7 @@ from frappe.utils import now_datetime
 from client_workdesk.utils.event_sync import sync_follow_up_calendar_fields, sync_follow_up_event
 
 
-class FollowUp(Document):
+class Followup(Document):
 	def validate(self):
 		sync_follow_up_calendar_fields(self)
 		if self.status == "Done" and not self.last_followed_up_on:
@@ -28,12 +28,24 @@ class FollowUp(Document):
 			child.customer = self.customer
 			child.project = self.project
 			child.task = self.task
+			child.previous_follow_up = self.name
 			child.due_date = self.next_follow_up_date
 			child.status = "Pending"
-			child.follow_up_type = self.follow_up_type or "Client Follow-up"
+			child.follow_up_type = self.follow_up_type or "Client Call"
 			child.owner_user = self.owner_user
 			child.flags.ignore_permissions = True
 			child.insert()
+			if self.task and frappe.db.has_column("Task", "active_follow_up"):
+				frappe.db.set_value(
+					"Task",
+					self.task,
+					{
+						"active_follow_up": child.name,
+						"follow_up_required": 1,
+						"follow_up_date": self.next_follow_up_date,
+					},
+					update_modified=False,
+				)
 			frappe.db.set_value("Follow-up", self.name, "next_follow_up_date", None, update_modified=False)
 		except Exception:
 			frappe.log_error(frappe.get_traceback(), "Follow-up: spawn next from next_follow_up_date")

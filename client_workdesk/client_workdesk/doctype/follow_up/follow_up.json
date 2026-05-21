@@ -10,6 +10,7 @@
   "customer",
   "project",
   "task",
+  "previous_follow_up",
   "column_break_1",
   "follow_up_with",
   "follow_up_type",
@@ -60,6 +61,13 @@
    "in_standard_filter": 1,
    "label": "Task",
    "options": "Task"
+  },
+  {
+   "fieldname": "previous_follow_up",
+   "fieldtype": "Link",
+   "label": "Previous Follow-up",
+   "options": "Follow-up",
+   "read_only": 1
   },
   {
    "fieldname": "column_break_1",

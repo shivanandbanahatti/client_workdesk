@@ -44,7 +44,10 @@ required_apps = ["erpnext"]
 # include js, css files in header of desk.html
 app_include_css = "/assets/client_workdesk/css/task_kanban.css"
 # After ERPNext bundles (so `task_list.js` runs first); merges Task listview + Kanban UX.
-app_include_js = "/assets/client_workdesk/js/task_kanban_listview.js"
+app_include_js = [
+	"/assets/client_workdesk/js/task_kanban_listview.js",
+	"/assets/client_workdesk/js/desk_default_workspace.js",
+]
 
 # include js, css files in header of web template
 # web_include_css = "/assets/client_workdesk/css/client_workdesk.css"
@@ -62,6 +65,8 @@ app_include_js = "/assets/client_workdesk/js/task_kanban_listview.js"
 
 # include js in doctype views
 doctype_js = {
+	"User": "public/js/user_default_workspace.js",
+	"Client Workdesk Settings": "public/js/client_workdesk_settings.js",
 	"Task": "public/js/task_workdesk.js",
 	"Project": "public/js/project_workdesk.js",
 	"Customer": "public/js/customer_workdesk.js",
@@ -120,6 +125,11 @@ calendars = [
 # 	"methods": "client_workdesk.utils.jinja_methods",
 # 	"filters": "client_workdesk.utils.jinja_filters"
 # }
+
+# Boot / login
+# ------------
+
+boot_session = "client_workdesk.desk.login_home.boot_session"
 
 # Installation
 # ------------

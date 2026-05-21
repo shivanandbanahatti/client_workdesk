@@ -1,0 +1,57 @@
+{
+ "actions": [],
+ "creation": "2026-05-21 12:00:00.000000",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "default_home_workspace",
+  "section_help",
+  "home_workspace_help"
+ ],
+ "fields": [
+  {
+   "default": "Projects",
+   "fieldname": "default_home_workspace",
+   "fieldtype": "Link",
+   "label": "Default Desk Home Workspace",
+   "options": "Workspace",
+   "reqd": 1
+  },
+  {
+   "fieldname": "section_help",
+   "fieldtype": "Section Break",
+   "label": "Help"
+  },
+  {
+   "fieldname": "home_workspace_help",
+   "fieldtype": "HTML",
+   "options": "<p class=\"text-muted\">After login and when users open <code>/desk</code>, everyone is redirected to this workspace (e.g. <code>/desk/projects</code>). Change the workspace here; no per-user setup required.</p>"
+  }
+ ],
+ "issingle": 1,
+ "links": [],
+ "modified": "2026-05-21 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Client Workdesk",
+ "name": "Client Workdesk Settings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "email": 1,
+   "print": 1,
+   "read": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "Client Work Manager",
+   "write": 1
+  }
+ ],
+ "sort_field": "creation",
+ "sort_order": "DESC",
+ "states": []
+}

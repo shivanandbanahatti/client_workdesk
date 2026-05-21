@@ -4,6 +4,7 @@ import os
 
 import frappe
 
+from client_workdesk.setup.default_home_workspace import ensure_client_workdesk_settings
 from client_workdesk.setup.default_kanban import ensure_default_task_kanban_board
 
 
@@ -32,5 +33,10 @@ def after_migrate():
 		ensure_default_task_kanban_board()
 	except Exception:
 		frappe.log_error(frappe.get_traceback(), "Client Workdesk: default Task Kanban board")
+
+	try:
+		ensure_client_workdesk_settings()
+	except Exception:
+		frappe.log_error(frappe.get_traceback(), "Client Workdesk: default home workspace settings")
 
 	frappe.clear_cache()

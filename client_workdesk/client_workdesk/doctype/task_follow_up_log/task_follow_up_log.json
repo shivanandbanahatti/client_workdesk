@@ -1,0 +1,101 @@
+{
+ "actions": [],
+ "creation": "2026-05-21 12:00:00.000000",
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "follow_up_on",
+  "follow_up_type",
+  "follow_up_with",
+  "outcome_status",
+  "column_break_1",
+  "next_follow_up_required",
+  "next_follow_up_date",
+  "follow_up_doc",
+  "spawned_task",
+  "section_notes",
+  "notes"
+ ],
+ "fields": [
+  {
+   "default": "Now",
+   "fieldname": "follow_up_on",
+   "fieldtype": "Datetime",
+   "in_list_view": 1,
+   "label": "Follow-up On",
+   "reqd": 1
+  },
+  {
+   "fieldname": "follow_up_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Type",
+   "options": "Client Call\nClient Email\nWhatsApp\nInternal\nVendor\nInvoice\nPayment\nDocument\nApproval\nUAT\nDeployment\nOther"
+  },
+  {
+   "fieldname": "follow_up_with",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Follow-up With"
+  },
+  {
+   "fieldname": "outcome_status",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Outcome",
+   "options": "Completed\nWaiting for Client\nWaiting for Internal Team\nEscalated\nNo Response\nCancelled",
+   "reqd": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "0",
+   "fieldname": "next_follow_up_required",
+   "fieldtype": "Check",
+   "label": "Next Follow-up Required"
+  },
+  {
+   "fieldname": "next_follow_up_date",
+   "fieldtype": "Date",
+   "label": "Next Follow-up Date"
+  },
+  {
+   "fieldname": "follow_up_doc",
+   "fieldtype": "Link",
+   "label": "Follow-up Doc",
+   "options": "Follow-up",
+   "read_only": 1
+  },
+  {
+   "fieldname": "spawned_task",
+   "fieldtype": "Link",
+   "label": "Dependent Task",
+   "options": "Task",
+   "read_only": 1
+  },
+  {
+   "fieldname": "section_notes",
+   "fieldtype": "Section Break",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text Editor",
+   "label": "What Happened"
+  }
+ ],
+ "istable": 1,
+ "links": [],
+ "modified": "2026-05-21 12:00:00.000000",
+ "modified_by": "Administrator",
+ "module": "Client Workdesk",
+ "name": "Task Follow-up Log",
+ "owner": "Administrator",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
